@@ -1,10 +1,13 @@
 name: Hämta kurser
 on:
   schedule:
-    - cron: "*/10 13-21 * * 1-5"
+    - cron: "*/15 13-21 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: kurser
+  cancel-in-progress: false
 jobs:
   hamta:
     runs-on: ubuntu-latest
@@ -21,4 +24,6 @@ jobs:
           git config user.email "kurs-bot@users.noreply.github.com"
           git add kurser.json
           git commit -m "Nya kurser" || exit 0
+          git pull --rebase
           git push
+ 
